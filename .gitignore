@@ -1,6 +1,9 @@
+# Idea
+.idea/
 # Env
 .env
 
 # Database files
-.csv
+/Data/Housing.csv
+/Data/Housung_New.csv
 

@@ -14,4 +14,14 @@ df = pd.read_csv(DATA_PATH)
 # binary variables to 1 or 0, meaning yes or no, and stages variables.
 # Note: I´m still researching to see which method is the better approach.
 
+# The approach I chose was One Hot Encoding, which creates columns based on the stage variable that we want to
+# manipulate
+
+df = pd.get_dummies(df,columns=["furnishingstatus"],dtype=int) #This line takes care of furnishingstatus column
+
+columns = df.columns.tolist()
+df[columns] = df[columns].replace({"yes":1, "no":0}) # This line takes care of the binary variables
+
 df.to_csv(NEW_PATH, index=False)
+
+print("\033[92mData cleaned successfully! You can go to the model file.\033[0m")
